@@ -1,7 +1,5 @@
-# GitHub Pages deployment
+# GitHub Pages
 
-The static dashboard files are `index.html`, `styles.css`, and `app.js` in this folder. In the repository settings, choose **Pages → Deploy from a branch**, select the default branch, and choose `/docs` as the folder.
+In the repository settings, open **Pages**, choose **Deploy from a branch**, select the branch containing this commit, and set the folder to `/docs`. The page uses `dashboard-snapshot.json`, generated from the local SQLite database, so the summary charts and recent trip table render on static hosting. The browser filters query the Flask API and therefore are disabled in this Pages snapshot.
 
-GitHub Pages serves static files only; it does not run the Flask API or the SQLite database. The dashboard's filters and live trip data require the Flask backend to be deployed separately. Once you have a public backend URL, change `API_ROOT` near the top of `app.js` to that backend's `/api/` URL and configure the backend to allow requests from your Pages site. Without that backend, the page can load but its data requests will show an API unavailable message.
-
-For local full-stack use, continue to run Flask from the project root with `python backend/app.py` (or the existing project instructions) and open its local URL. The original Flask-served frontend remains in `../frontend/`.
+GitHub Pages does not run Python, Flask, or SQLite. To enable date, hour, passenger, and vendor filtering online, deploy the Flask app and SQLite database to a Python-capable host, enable CORS for the Pages origin, and configure the frontend API URL. Locally, run `python backend/app.py` and use the Flask-served frontend.
